@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# Drives scripts/check_site.sh against a clean site and against each mistake it must refuse.
+# Drives scripts/check_site.sh against a clean site and each mistake it must refuse, in a UTF-8 and a C locale.
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"
-check="$here/check_site.sh"
+check="$(dirname "$0")/check_site.sh"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
@@ -11,12 +10,33 @@ site() { # site <name> <publications line> <post line>
   printf '%s\n' "$2" > "$tmp/$1/publications.markdown"
   printf '%s\n' "$3" > "$tmp/$1/_posts/2026-01-01-a.markdown"
 }
-en_dash=$'\xe2\x80\x93' # U+2013, written as bytes so this file holds no en dash itself
-site clean 'pp. 309-316, 2024.' 'See the [program](https://example.com).'
-site dash "pp. 309${en_dash}316, 2024." 'See the [program](https://example.com).'
-site tab 'pp. 309-316, 2024.' 'See the [program](https://example.com){:target="_blank"}.'
+expect() { # expect <exit code> <site> <text the output must hold, or ""> <case name>
+  local out rc=0
+  out=$(bash "$check" "$tmp/$2" 2>&1) || rc=$?
+  [ "$rc" = "$1" ] || { echo "FAIL ($LC_ALL): $4 - exit $rc, want $1: $out"; exit 1; }
+  [ -z "$3" ] || grep -qF -- "$3" <<<"$out" || { echo "FAIL ($LC_ALL): $4 - wrong reason: $out"; exit 1; }
+}
 
-bash "$check" "$tmp/clean" >/dev/null 2>&1 || { echo "FAIL: clean site was refused"; exit 1; }
-if bash "$check" "$tmp/dash" >/dev/null 2>&1; then echo "FAIL: en dash page range passed"; exit 1; fi
-if bash "$check" "$tmp/tab" >/dev/null 2>&1; then echo "FAIL: post link with target=_blank passed"; exit 1; fi
+en_dash=$'\xe2\x80\x93' # U+2013, written as bytes so this file holds no en dash itself
+link='See the [program](https://example.com)'
+site clean "Vision${en_dash}Language, pp. 309-316, 2024." "$link."
+site dash "pp. 309${en_dash}316, 2024." "$link."
+site spaced_dash "pp. 309 ${en_dash} 316, 2024." "$link."
+site tab 'pp. 309-316, 2024.' "$link{:target=\"_blank\"}."
+site spaced_tab 'pp. 309-316, 2024.' "$link{: target=\"_blank\"}."
+site no_publications 'pp. 309-316, 2024.' "$link."
+rm "$tmp/no_publications/publications.markdown"
+site no_posts 'pp. 309-316, 2024.' "$link."
+rm "$tmp/no_posts/_posts/2026-01-01-a.markdown"
+
+for LC_ALL in C.UTF-8 C; do
+  export LC_ALL
+  expect 0 clean "" "clean site"
+  expect 1 dash "not an en dash" "en dash page range"
+  expect 1 spaced_dash "not an en dash" "spaced en dash page range"
+  expect 1 tab "drop {:target" "post link with target=_blank"
+  expect 1 spaced_tab "drop {:target" "post link with spaced target=_blank"
+  expect 2 no_publications "not found" "site with no publications.markdown"
+  expect 2 no_posts "no posts" "site with no posts"
+done
 echo "PASS: check_site.sh"

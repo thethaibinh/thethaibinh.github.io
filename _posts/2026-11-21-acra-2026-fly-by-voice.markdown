@@ -12,3 +12,7 @@ Our paper ***Fly-by-Voice: Vision Language Model Guided Autonomous Navigation wi
 [Fly-by-Voice]({% post_url 2026-01-31-vlm-guided-navigation %}) lets a quadrotor fly to goals given in natural language, such as *"Fly to the green barrel!"*, while guaranteeing safe navigation through cluttered environments, all demonstrated in real flight tests.
 
 It is in the **Motion Planning** session on **Tuesday 1 December, 14:00 to 15:00**, in the Main Hall. See the [conference program](https://www.araa.asn.au/wp-content/uploads/2026/06/ACRA2026_Conference_Program-1.pdf).
+
+I presented the paper in that session. It is now published in the [ACRA 2026 proceedings](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134), where you can read the [full paper](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf).
+
+<img src="/assets/img/posts/acra-2026-presentation.jpg" alt="Presenting Fly-by-Voice at ACRA 2026">

@@ -24,6 +24,8 @@ exclude = [
   '^https://ieeexplore\.ieee\.org/',
   '^https://doi\.org/10\.1109/',
   '^https://doi\.org/10\.3390/',
+  # Viettel's sites time out from GitHub's runners but load from Australia.
+  '^https://viettel(hightech|aerospace)\.vn/',
   # The site's own absolute links point at the live site, not at the built pages being checked.
   '^https?://thethaibinh\.github\.io/',
 ]

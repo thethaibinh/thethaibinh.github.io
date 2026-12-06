@@ -10,9 +10,9 @@ site() { # site <name> <publications line> <post line> [post file name]
   printf '%s\n' "$2" > "$tmp/$1/publications.markdown"
   printf '%s\n' "$3" > "$tmp/$1/_posts/${4:-a.markdown}"
 }
-expect() { # expect <exit code> <site> <text the output must hold, or ""> <case name>
+expect() { # expect <exit code> <site> <text the output must hold, or ""> <case name> [built site]
   local out rc=0
-  out=$(bash "$check" "$tmp/$2" 2>&1) || rc=$?
+  out=$(bash "$check" "$tmp/$2" ${5:+"$tmp/$5"} 2>&1) || rc=$?
   [ "$rc" = "$1" ] || { echo "FAIL: $4 - exit $rc, want $1: $out"; exit 1; }
   [ -z "$3" ] || grep -qF -- "$3" <<<"$out" || { echo "FAIL: $4 - wrong reason: $out"; exit 1; }
 }
@@ -41,7 +41,16 @@ rm "$tmp/no_posts/_posts/a.markdown"
 site unreadable_post "$ok_pub" "$link."
 mkdir "$tmp/unreadable_post/_posts/dir.md" # grep cannot read a folder named like a post
 
+mkdir -p "$tmp/built_ok" "$tmp/built_href/news" "$tmp/built_src"
+printf '<a href="https://example.com">paper</a>\n' > "$tmp/built_ok/index.html"
+printf '<a href="">paper</a>\n' > "$tmp/built_href/news/post.html"
+printf '<img src="" alt="badge">\n' > "$tmp/built_src/index.html"
+
 expect 0 clean "" "clean site"
+expect 0 clean "" "clean built site" built_ok
+expect 1 clean "empty address" "built page with an empty link" built_href
+expect 1 clean "empty address" "built page with an empty image" built_src
+expect 2 clean "built site" "built site folder missing" built_missing
 for name in dash spaced_dash nbsp_dash em_dash double_hyphen html_dash; do
   expect 1 "$name" "not a dash" "page range: $name"
 done

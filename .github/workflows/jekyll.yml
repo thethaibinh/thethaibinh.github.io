@@ -54,6 +54,9 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Check built pages
+        # A mistyped Liquid key renders an empty link and the build still passes.
+        run: bash scripts/check_site.sh . _site
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3

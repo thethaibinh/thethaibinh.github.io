@@ -15,4 +15,8 @@ It was in the **Motion Planning** session on **Tuesday 1 December, 14:00 to 15:0
 
 I presented the paper in that session. It is now published in the [ACRA 2026 proceedings](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134), where you can read the [full paper](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf).
 
+For the project behind the paper and its real flight tests, see the [Fly-by-Voice project page]({% post_url 2026-01-31-vlm-guided-navigation %}).
+
 <img src="/assets/img/posts/acra-2026-presentation.jpg" alt="Presenting Fly-by-Voice at ACRA 2026">
+
+<img src="/assets/img/posts/acra-2026-badge.jpg" alt="ACRA 2026 delegate badge" style="display: block; width: 60%; margin: 0 auto;">

@@ -36,6 +36,7 @@ plugins:
 exclude:
   - CLAUDE.md
   - watermark.py
+  - scripts
 
 # ########### Theme settings ###############
 # Style: one of "stacked", "sidebar", "topbar", "appbar"

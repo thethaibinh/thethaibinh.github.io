@@ -13,4 +13,4 @@ All capabilities demonstrated in **real flight tests**, including obstacle avoid
 
 {% include youtube.html id="UK9_iN6qwzw" title="VLM-Guided Autonomous Navigation - Real Flight Tests" %}
 
-The Fly-by-Voice paper was presented at the Australasian Conference on Robotics and Automation (ACRA 2026) and is published in its [proceedings](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134). See [Fly-by-Voice at ACRA 2026]({% post_url 2026-11-21-acra-2026-fly-by-voice %}) for the talk, and read the [full paper](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf).
+The Fly-by-Voice paper was presented at the Australasian Conference on Robotics and Automation (ACRA 2026). See [Fly-by-Voice at ACRA 2026]({% post_url 2026-11-21-acra-2026-fly-by-voice %}) for the talk, the proceedings and the full paper.

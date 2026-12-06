@@ -13,7 +13,7 @@ Fly-by-Voice lets a quadrotor fly to goals given in natural language, such as *"
 
 It was in the **Motion Planning** session on **Tuesday 1 December, 14:00 to 15:00**, in the Main Hall. See the [conference program](https://www.araa.asn.au/wp-content/uploads/2026/06/ACRA2026_Conference_Program-1.pdf).
 
-I presented the paper in that session. It is now published in the [ACRA 2026 proceedings](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134), where you can read the [full paper](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf).
+I presented the paper in that session. It is now published in the [ACRA 2026 proceedings]({{ site.data.papers.fly_by_voice.proceedings }}), where you can read the [full paper]({{ site.data.papers.fly_by_voice.pdf }}).
 
 For the project behind the paper and its flight-test video, see the [Fly-by-Voice project page]({% post_url 2026-01-31-vlm-guided-navigation %}).
 

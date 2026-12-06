@@ -1,0 +1,15 @@
+# Settings for the weekly outside-link check (the "links" job in .github/workflows/jekyll.yml).
+# lychee: https://github.com/lycheeverse/lychee
+
+# A link passes on any 2xx answer; 429 means the server is only rate-limiting the checker.
+accept = ["200..=299", "429"]
+max_retries = 3
+timeout = 30
+user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+exclude = [
+  # LinkedIn answers every automated request with status 999.
+  '^https://(www\.)?linkedin\.com/',
+  # The site's own absolute links point at the live site, which this build is about to replace.
+  '^https://thethaibinh\.github\.io/',
+]

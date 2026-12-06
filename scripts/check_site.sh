@@ -8,6 +8,8 @@ fail=0
 pubs="$root/publications.markdown"
 posts=("$root"/_posts/**/*.markdown "$root"/_posts/**/*.md)
 [[ -f $pubs ]] || { echo "check_site: $pubs not found" >&2; exit 2; }
+about="$root/about.markdown"
+[[ -f $about ]] || { echo "check_site: $about not found" >&2; exit 2; }
 ((${#posts[@]})) || { echo "check_site: no posts in $root/_posts" >&2; exit 2; }
 pages=()
 if (($# >= 2)); then # the built site was given: scan its pages too
@@ -30,11 +32,12 @@ search() {
   esac
 }
 
-# Page ranges in publications use a plain hyphen ("pp. 309-316"), never a dash. Kramdown turns "--" into an en dash.
+# Number ranges on the Publications and About pages use a plain hyphen ("pp. 309-316", "2012 - 2017"), never a dash.
+# Kramdown turns "--" into an en dash.
 gap="([[:space:]]|"$'\xc2\xa0'")*"
 dash="("$'\xe2\x80\x93'"|"$'\xe2\x80\x94'"|--|&ndash;|&mdash;|&#8211;|&#x2013;)"
-search "publications.markdown: write page ranges with a plain hyphen (309-316), not a dash" \
-  -E "[0-9]${gap}${dash}${gap}[0-9]" "$pubs"
+search "publications.markdown, about.markdown: write number ranges with a plain hyphen (309-316), not a dash" \
+  -E "[0-9]${gap}${dash}${gap}[0-9]" "$pubs" "$about"
 
 # Links in news posts open in the same tab, like every other post link.
 search "_posts: drop target=\"_blank\" from post links" \

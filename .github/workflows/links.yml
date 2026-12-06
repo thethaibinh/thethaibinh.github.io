@@ -1,6 +1,6 @@
 # Weekly outside-link check: another site can move or delete a file this site links to, and no push notices.
 # It lives apart from the deploy workflow: GitHub turns off a scheduled workflow after 60 days without repository
-# activity, and that must never turn off deploys. It never runs on a pull request, so a slow outside server cannot
+# activity, and that must never turn off deploys. On a pull request it only reports, so a slow outside server cannot
 # block a merge.
 name: Check outside links
 
@@ -9,6 +9,13 @@ on:
   schedule:
     - cron: "0 21 * * 1"
   workflow_dispatch:
+  # A pull request that changes the checker runs it once and shows the result, without failing for outside links.
+  pull_request:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/links.yml"
+      - ".github/actions/build-site/**"
+      - "lychee.toml"
 
 permissions:
   contents: read
@@ -57,7 +64,7 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" --title "Broken outside links" --label broken-links --body-file lychee/out.md
           fi
       - name: Fail when a link is broken
-        if: steps.lychee.outputs.exit_code == '2'
+        if: steps.lychee.outputs.exit_code == '2' && github.event_name != 'pull_request'
         run: |
           echo "lychee found broken links; see the job summary and the broken-links issue." >&2
           exit 1

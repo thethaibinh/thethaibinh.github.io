@@ -1,15 +1,24 @@
-# Settings for the weekly outside-link check (the "links" job in .github/workflows/jekyll.yml).
+# Settings for the weekly outside-link check (.github/workflows/links.yml).
 # lychee: https://github.com/lycheeverse/lychee
 
-# A link passes on any 2xx answer; 429 means the server is only rate-limiting the checker.
-accept = ["200..=299", "429"]
+# Only outside links: the site's own pages are checked by scripts/check_site.sh and the Jekyll build.
+scheme = ["https", "http"]
+no_progress = true
+
+# A link passes on any 2xx answer except 202, which IEEE Xplore sends even for a page that does not exist.
+# 429 (rate limited) is not accepted: lychee retries it, and a host that limits every week gets its own exclude.
+accept = ["200..=201", "203..=299"]
 max_retries = 3
 timeout = 30
-user_agent = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+# No user_agent: ARAA's server refuses a browser name sent by a non-browser, so lychee sends its own name.
 
 exclude = [
   # LinkedIn answers every automated request with status 999.
-  '^https://(www\.)?linkedin\.com/',
-  # The site's own absolute links point at the live site, which this build is about to replace.
-  '^https://thethaibinh\.github\.io/',
+  '^https://([a-z]+\.)?linkedin\.com/',
+  # Share buttons and the contact form answer only a browser or a form post.
+  '^https://www\.facebook\.com/sharer/',
+  '^https://x\.com/share',
+  '^https://formspree\.io/',
+  # The site's own absolute links point at the live site, not at the built pages being checked.
+  '^https?://thethaibinh\.github\.io/',
 ]

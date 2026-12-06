@@ -8,8 +8,8 @@ fail=0
 pubs="$root/publications.markdown"
 posts=("$root"/_posts/**/*.markdown "$root"/_posts/**/*.md)
 [[ -f $pubs ]] || { echo "check_site: $pubs not found" >&2; exit 2; }
-ranges=("$pubs")
-if [[ -f $root/about.markdown ]]; then ranges+=("$root/about.markdown"); fi # it lists publications and dates too
+about="$root/about.markdown"
+[[ -f $about ]] || { echo "check_site: $about not found" >&2; exit 2; }
 ((${#posts[@]})) || { echo "check_site: no posts in $root/_posts" >&2; exit 2; }
 pages=()
 if (($# >= 2)); then # the built site was given: scan its pages too
@@ -37,7 +37,7 @@ search() {
 gap="([[:space:]]|"$'\xc2\xa0'")*"
 dash="("$'\xe2\x80\x93'"|"$'\xe2\x80\x94'"|--|&ndash;|&mdash;|&#8211;|&#x2013;)"
 search "publications.markdown, about.markdown: write number ranges with a plain hyphen (309-316), not a dash" \
-  -E "[0-9]${gap}${dash}${gap}[0-9]" "${ranges[@]}"
+  -E "[0-9]${gap}${dash}${gap}[0-9]" "$pubs" "$about"
 
 # Links in news posts open in the same tab, like every other post link.
 search "_posts: drop target=\"_blank\" from post links" \

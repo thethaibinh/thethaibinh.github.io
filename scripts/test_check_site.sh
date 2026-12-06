@@ -9,6 +9,7 @@ site() { # site <name> <publications line> <post line> [post file name]
   mkdir -p "$tmp/$1/_posts/$(dirname "${4:-a.markdown}")"
   printf '%s\n' "$2" > "$tmp/$1/publications.markdown"
   printf '%s\n' "$3" > "$tmp/$1/_posts/${4:-a.markdown}"
+  printf '%s\n' "2012 - 2017" > "$tmp/$1/about.markdown"
 }
 expect() { # expect <exit code> <site> <text the output must hold, or ""> <case name> [built site]
   local out rc=0
@@ -38,6 +39,8 @@ site md_post_tab "$ok_pub" "$link{:target=\"_blank\"}." b.md
 site nested_post_tab "$ok_pub" "$link{:target=\"_blank\"}." 2025/c.markdown
 site about_dash "$ok_pub" "$link."
 printf '%s\n' "2012 ${en_dash} 2017" > "$tmp/about_dash/about.markdown"
+site no_about "$ok_pub" "$link."
+rm "$tmp/no_about/about.markdown"
 site no_publications "$ok_pub" "$link."
 rm "$tmp/no_publications/publications.markdown"
 site no_posts "$ok_pub" "$link."
@@ -73,6 +76,7 @@ for name in tab spaced_tab class_tab html_tab md_post_tab nested_post_tab; do
   expect 1 "$name" "drop target=" "post link: $name"
 done
 expect 2 no_publications "not found" "site with no publications.markdown"
+expect 2 no_about "not found" "site with no about.markdown"
 expect 2 no_posts "no posts" "site with no posts"
 expect 2 unreadable_post "grep failed" "post grep cannot read"
 echo "PASS: check_site.sh"

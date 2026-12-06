@@ -48,13 +48,13 @@ He is currently building a resilient Autonomy Stack for Space Security with [SMC
 
 **Doctor of Philosophy** | Robotics & AI  
 [Federation University Australia](https://www.federation.edu.au/), Churchill, Victoria, Australia  
-May 2022 – Oct 2025  
+May 2022 - Oct 2025  
 Thesis recommended for a **Dean's Excellence Award** by an independent external examiner. [[Thesis]](http://researchonline.federation.edu.au/vital/access/HandleResolver/1959.17/209574) [[Examiner Report]](/assets/pdf/examiner-report.pdf)
 
 **Bachelor of Engineering (Honours)** | Electronics & Communication Engineering  
 [Hanoi University of Science and Technology (HUST)](https://hust.edu.vn/en/), Hanoi, Vietnam  
-2012 – 2017  
-[#1 in Vietnam](https://hust.edu.vn/en/quality-assurance/university-ranking/scimago-217801.html) during 2012–2018 by Scimago Institutions Rankings.
+2012 - 2017  
+[#1 in Vietnam](https://hust.edu.vn/en/quality-assurance/university-ranking/scimago-217801.html) during 2012-2018 by Scimago Institutions Rankings.
 
 ---
 
@@ -74,7 +74,7 @@ Thesis recommended for a **Dean's Excellence Award** by an independent external 
 </details>
 
 <details class="exp-item">
-<summary><span class="exp-title">Postdoctoral Lead Researcher @ <a href="https://www.unsw.edu.au/staff/binh-nguyen">UNSW Canberra</a></span><span class="exp-meta">Canberra, ACT, Australia (Full-time | On-site)<br>July 2025 - April 2026</span></summary>
+<summary><span class="exp-title">Postdoctoral Lead Researcher @ UNSW Canberra</span><span class="exp-meta">Canberra, ACT, Australia (Full-time | On-site)<br>July 2025 - April 2026</span></summary>
 <div class="exp-body" markdown="1">
 
 - **Leading systems development** for a decentralised drone swarm framework for [Defence applications](https://dtb.solutions/news/announcement/akula-tech-and-unsw-team-up-on-autonomous-adaptive-swarm-intelligence-project/), with end-to-end responsibility from architecture through integration, testing, deployment, and handover to industry stakeholders.
@@ -147,7 +147,7 @@ Thesis recommended for a **Dean's Excellence Award** by an independent external 
   - Created all vehicle **digital-twin models** used for real-time testing and to inform iterative airframe and system design.
 - **Achievements**:
   - Delivered a complete **production flight software stack** with advanced autonomy features, including VTOL-to-Fixed-wing transition control and **autonomous FDIR** for critical scenarios such as GNSS jamming, sensor failure, and communication loss.
-  - Delivered digital-twin models and flight software for [**all vehicle configurations across five years** (2017–2022)]({% post_url 2017-08-11-viettel %}), including pan-tilt gimbal/tracker, Quadrotor, VTOL QuadPlane, Fixed-wing, Folded-wing, and Launcher/Jet-assisted take-off vehicles across all product versions.
+  - Delivered digital-twin models and flight software for [**all vehicle configurations across five years** (2017-2022)]({% post_url 2017-08-11-viettel %}), including pan-tilt gimbal/tracker, Quadrotor, VTOL QuadPlane, Fixed-wing, Folded-wing, and Launcher/Jet-assisted take-off vehicles across all product versions.
   - Built a complete **SIL/HIL simulation infrastructure** from scratch, establishing the development and testing environment for all flight software across the organisation.
 
 </div>
@@ -193,9 +193,9 @@ Thesis recommended for a **Dean's Excellence Award** by an independent external 
 
 All journal articles are Q1 and all first-authored without other student co-authors. See [Google Scholar](https://scholar.google.com/citations?user=8osTCJEAAAAJ) · [ORCID](https://orcid.org/0000-0003-2942-9014) · [IEEE](https://ieeexplore.ieee.org/author/316717000701112) for the full list.
 
-1. **Binh Nguyen**, et al., "[Non-Conservative Efficient Collision Checking and Depth Noise-Awareness for Trajectory Planning](https://ieeexplore.ieee.org/document/11037478)," ***IEEE Robotics and Automation Letters***, vol. 10, no. 8, pp. 7859–7866, Aug. 2025. (Ranked #1 in Robotics by [Google Scholar Metrics](https://scholar.google.com.au/citations?view_op=top_venues&hl=en&vq=eng_robotics); invited to present at **ICRA 2026**).
+1. **Binh Nguyen**, et al., "[Non-Conservative Efficient Collision Checking and Depth Noise-Awareness for Trajectory Planning](https://ieeexplore.ieee.org/document/11037478)," ***IEEE Robotics and Automation Letters***, vol. 10, no. 8, pp. 7859-7866, Aug. 2025. (Ranked #1 in Robotics by [Google Scholar Metrics](https://scholar.google.com.au/citations?view_op=top_venues&hl=en&vq=eng_robotics); invited to present at **ICRA 2026**).
 
-2. **Binh Nguyen**, et al., "[Online State-to-State Time-Optimal Trajectory Planning for Quadrotors in Unknown Cluttered Environments](https://ieeexplore.ieee.org/document/10556839)," ***Proc. 2024 Int. Conf. Unmanned Aircraft Systems (ICUAS)***, pp. 309–316, 2024.
+2. **Binh Nguyen**, et al., "[Online State-to-State Time-Optimal Trajectory Planning for Quadrotors in Unknown Cluttered Environments](https://ieeexplore.ieee.org/document/10556839)," ***Proc. 2024 Int. Conf. Unmanned Aircraft Systems (ICUAS)***, pp. 309-316, 2024.
 
 3. **Binh Nguyen**, et al., "[Depth-based Sampling and Steering Constraints for Memoryless Local Planners](https://link.springer.com/article/10.1007/s10846-023-01971-7)," ***Journal of Intelligent & Robotic Systems***, vol. 109, no. 11, p. 46, 2023. (Ranked #18 in Robotics by [Google Scholar Metrics](https://scholar.google.com.au/citations?view_op=top_venues&hl=en&vq=eng_robotics)).
 

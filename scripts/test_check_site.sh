@@ -36,6 +36,8 @@ site class_tab "$ok_pub" "$link{:.ext target=\"_blank\"}."
 site html_tab "$ok_pub" '<a href="https://example.com" target="_blank">program</a>'
 site md_post_tab "$ok_pub" "$link{:target=\"_blank\"}." b.md
 site nested_post_tab "$ok_pub" "$link{:target=\"_blank\"}." 2025/c.markdown
+site about_dash "$ok_pub" "$link."
+printf '%s\n' "2012 ${en_dash} 2017" > "$tmp/about_dash/about.markdown"
 site no_publications "$ok_pub" "$link."
 rm "$tmp/no_publications/publications.markdown"
 site no_posts "$ok_pub" "$link."
@@ -64,7 +66,7 @@ done
 expect 2 clean "not found" "built site folder missing" built_missing
 expect 2 clean "no .html pages" "built site with no pages" built_no_pages
 expect 2 clean "not found" "built site given as an empty argument" ""
-for name in dash spaced_dash nbsp_dash em_dash double_hyphen html_dash; do
+for name in dash spaced_dash nbsp_dash em_dash double_hyphen html_dash about_dash; do
   expect 1 "$name" "not a dash" "page range: $name"
 done
 for name in tab spaced_tab class_tab html_tab md_post_tab nested_post_tab; do

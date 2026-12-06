@@ -1,0 +1,26 @@
+name: Build the site
+description: Installs Ruby and the site's gems, then builds the Jekyll site into ./_site. Used by the deploy and link-check workflows.
+
+inputs:
+  baseurl:
+    description: The site's base path, from actions/configure-pages; empty for this user site.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Ruby
+      # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
+      uses: ruby/setup-ruby@4a9ddd6f338a97768b8006bf671dfbad383215f4
+      with:
+        ruby-version: '3.3' # Not needed with a .ruby-version file
+        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+        cache-version: 0 # Increment this number if you need to re-download cached gems
+    - name: Build with Jekyll
+      shell: bash
+      # Outputs to the './_site' directory by default
+      run: bundle exec jekyll build --baseurl "$BASEURL"
+      env:
+        BASEURL: ${{ inputs.baseurl }}
+        JEKYLL_ENV: production

@@ -37,6 +37,7 @@ exclude:
   - CLAUDE.md
   - watermark.py
   - scripts
+  - lychee.toml
 
 # ########### Theme settings ###############
 # Style: one of "stacked", "sidebar", "topbar", "appbar"

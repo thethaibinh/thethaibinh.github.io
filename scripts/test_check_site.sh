@@ -12,7 +12,9 @@ site() { # site <name> <publications line> <post line> [post file name]
 }
 expect() { # expect <exit code> <site> <text the output must hold, or ""> <case name> [built site]
   local out rc=0
-  out=$(bash "$check" "$tmp/$2" ${5:+"$tmp/$5"} 2>&1) || rc=$?
+  local args=("$tmp/$2")
+  (($# < 5)) || args+=("${5:+$tmp/$5}") # a fifth argument, even "", is passed as the built site
+  out=$(bash "$check" "${args[@]}" 2>&1) || rc=$?
   [ "$rc" = "$1" ] || { echo "FAIL: $4 - exit $rc, want $1: $out"; exit 1; }
   [ -z "$3" ] || grep -qF -- "$3" <<<"$out" || { echo "FAIL: $4 - wrong reason: $out"; exit 1; }
 }
@@ -41,16 +43,27 @@ rm "$tmp/no_posts/_posts/a.markdown"
 site unreadable_post "$ok_pub" "$link."
 mkdir "$tmp/unreadable_post/_posts/dir.md" # grep cannot read a folder named like a post
 
-mkdir -p "$tmp/built_ok" "$tmp/built_href/news" "$tmp/built_src"
-printf '<a href="https://example.com">paper</a>\n' > "$tmp/built_ok/index.html"
-printf '<a href="">paper</a>\n' > "$tmp/built_href/news/post.html"
-printf '<img src="" alt="badge">\n' > "$tmp/built_src/index.html"
+built() { # built <name> <page line>: a one-page built site
+  mkdir -p "$tmp/$1/news"
+  printf '%s\n' "$2" > "$tmp/$1/news/post.html"
+}
+built built_ok '<a data-href="" href="https://example.com">paper</a>'
+built built_href '<a href="">paper</a>'
+built built_src '<img src="" alt="badge">'
+built built_single "<a href=''>paper</a>"
+built built_spaced '<a href = "">paper</a>'
+built built_upper '<a HREF="">paper</a>'
+mkdir -p "$tmp/built_no_pages"
+printf 'body {}\n' > "$tmp/built_no_pages/style.css"
 
 expect 0 clean "" "clean site"
 expect 0 clean "" "clean built site" built_ok
-expect 1 clean "empty address" "built page with an empty link" built_href
-expect 1 clean "empty address" "built page with an empty image" built_src
-expect 2 clean "built site" "built site folder missing" built_missing
+for name in built_href built_src built_single built_spaced built_upper; do
+  expect 1 clean "empty address" "built page: $name" "$name"
+done
+expect 2 clean "not found" "built site folder missing" built_missing
+expect 2 clean "no .html pages" "built site with no pages" built_no_pages
+expect 2 clean "not found" "built site given as an empty argument" ""
 for name in dash spaced_dash nbsp_dash em_dash double_hyphen html_dash; do
   expect 1 "$name" "not a dash" "page range: $name"
 done

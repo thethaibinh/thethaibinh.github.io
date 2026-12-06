@@ -20,8 +20,8 @@ Full list also available on [ORCID](https://orcid.org/0000-0003-2942-9014){:targ
 
 ### Conference Papers
 
-**[2]** **B. Nguyen**, D. Byrne, K. Kasmarik, and M. Garratt, "[Fly-by-Voice: Vision Language Model Guided Autonomous Navigation with Deterministic Safety](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf){:target="_blank"}," ***Proc. 2026 Australasian Conf. Robotics and Automation (ACRA)***, Canberra, Australia, Dec. 2026.
-[:page_facing_up: PDF](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf){:target="_blank"} &middot; [:books: Proceedings](https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134){:target="_blank"} &middot; [:newspaper: News]({% post_url 2026-11-21-acra-2026-fly-by-voice %})
+**[2]** **B. Nguyen**, D. Byrne, K. Kasmarik, and M. Garratt, "[Fly-by-Voice: Vision Language Model Guided Autonomous Navigation with Deterministic Safety]({{ site.data.papers.fly_by_voice.pdf }}){:target="_blank"}," ***Proc. 2026 Australasian Conf. Robotics and Automation (ACRA)***, Canberra, Australia, Dec. 2026.
+[:page_facing_up: PDF]({{ site.data.papers.fly_by_voice.pdf }}){:target="_blank"} &middot; [:books: Proceedings]({{ site.data.papers.fly_by_voice.proceedings }}){:target="_blank"} &middot; [:newspaper: News]({% post_url 2026-11-21-acra-2026-fly-by-voice %})
 
 Introduced Fly-by-Voice, the first VLM-guided aerial navigation framework that guarantees deterministic safety in cluttered environments and low-level planning optimality, validated in extensive simulation and real-world experiments.
 

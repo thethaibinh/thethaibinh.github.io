@@ -11,4 +11,6 @@ Developing a Vision-Language Model (VLM) guided autonomous navigation framework 
 
 All capabilities demonstrated in **real flight tests**, including obstacle avoidance and traversing complex courses.
 
-{% include youtube.html id="UK9_iN6qwzw" title="VLM-Guided Autonomous Navigation — Real Flight Tests" %}
+{% include youtube.html id="UK9_iN6qwzw" title="VLM-Guided Autonomous Navigation - Real Flight Tests" %}
+
+The Fly-by-Voice paper was presented at the Australasian Conference on Robotics and Automation (ACRA 2026). See [Fly-by-Voice at ACRA 2026]({% post_url 2026-11-21-acra-2026-fly-by-voice %}) for the talk, the proceedings and the full paper.

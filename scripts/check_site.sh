@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Content checks the Jekyll build does not catch. Usage: scripts/check_site.sh [site-root]
+# Content checks the Jekyll build does not catch. Usage: scripts/check_site.sh [site-root] [built-site]
 # Exit 0: clean. Exit 1: a mistake was found. Exit 2: the check could not read the site.
 set -euo pipefail
 shopt -s nullglob globstar
@@ -9,6 +9,13 @@ pubs="$root/publications.markdown"
 posts=("$root"/_posts/**/*.markdown "$root"/_posts/**/*.md)
 [[ -f $pubs ]] || { echo "check_site: $pubs not found" >&2; exit 2; }
 ((${#posts[@]})) || { echo "check_site: no posts in $root/_posts" >&2; exit 2; }
+pages=()
+if (($# >= 2)); then # the built site was given: scan its pages too
+  built=$2
+  [[ -d $built ]] || { echo "check_site: built site '$built' not found" >&2; exit 2; }
+  pages=("$built"/**/*.html)
+  ((${#pages[@]})) || { echo "check_site: no .html pages in built site $built" >&2; exit 2; }
+fi
 
 # search <message> <grep args...>: a match is a mistake; a grep error stops the check.
 # grep runs in the C locale, and every non-ASCII character is written as its UTF-8 bytes.
@@ -32,5 +39,9 @@ search "publications.markdown: write page ranges with a plain hyphen (309-316), 
 # Links in news posts open in the same tab, like every other post link.
 search "_posts: drop target=\"_blank\" from post links" \
   -E 'target[[:space:]]*=' "${posts[@]}"
+
+# A mistyped Liquid key, such as site.data.papers.<paper>.<link>, renders an empty link without failing the build.
+((${#pages[@]} == 0)) || search "built site: a link or image has an empty address; check the Liquid key it reads" \
+  -iE "(^|[[:space:]])(href|src)[[:space:]]*=[[:space:]]*(\"\"|'')" "${pages[@]}"
 
 exit "$fail"

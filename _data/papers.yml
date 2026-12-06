@@ -1,0 +1,4 @@
+# One home for each paper's links; pages read them as site.data.papers.<paper>.<link>.
+fly_by_voice:
+  pdf: https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/includes/files/pap134s2.pdf
+  proceedings: https://ssl.linklings.net/conferences/acra/acra2026_proceedings/views/by_date.html#pap134

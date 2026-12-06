@@ -5,7 +5,7 @@
 scheme = ["https", "http"]
 no_progress = true
 
-# A link passes on any 2xx answer except 202, which IEEE Xplore sends even for a page that does not exist.
+# A link passes on any 2xx answer except 202, which means the server did not check the page.
 # 429 (rate limited) is not accepted: lychee retries it, and a host that limits every week gets its own exclude.
 accept = ["200..=201", "203..=299"]
 max_retries = 3
@@ -19,6 +19,11 @@ exclude = [
   '^https://www\.facebook\.com/sharer/',
   '^https://x\.com/share',
   '^https://formspree\.io/',
+  # These turn away GitHub's runners (403) or answer 202 without checking, even for a page that does not exist.
+  '^https://scholar\.google\.com(\.au)?/',
+  '^https://ieeexplore\.ieee\.org/',
+  '^https://doi\.org/10\.1109/',
+  '^https://doi\.org/10\.3390/',
   # The site's own absolute links point at the live site, not at the built pages being checked.
   '^https?://thethaibinh\.github\.io/',
 ]

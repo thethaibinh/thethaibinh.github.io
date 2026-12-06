@@ -9,7 +9,7 @@ image: /assets/img/posts/swarming-digital-twin.jpg
 image_caption: "The swarming quadrotor fleet"
 ---
 
-Leading system development for a decentralised drone swarm framework for [Defence applications](https://dtb.solutions/news/announcement/akula-tech-and-unsw-team-up-on-autonomous-adaptive-swarm-intelligence-project/) at UNSW Canberra, with end-to-end responsibility from architecture through integration, testing, deployment, and handover to industry stakeholders.
+Leading system development for a decentralised drone swarm framework for [Defence applications](https://dtb.solutions/news/announcement/akula-tech-and-unsw-team-up-on-autonomous-adaptive-swarm-intelligence-project/) at [UNSW Canberra]({{ site.social_media.unsw }}), with end-to-end responsibility from architecture through integration, testing, deployment, and handover to industry stakeholders.
 
 - Architected a **modular, scalable software stack using ROS2**, enabling reusable integration across navigation, perception, communication, and task allocation subsystems with **CI/CD pipelines from simulation to real hardware**
 - Built and maintained a **full-stack containerised simulation and digital-twin infrastructure** (ROS2, NVIDIA Isaac Sim) for development, system-level integration testing, and deployment-readiness validation
